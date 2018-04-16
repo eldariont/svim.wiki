@@ -36,5 +36,16 @@ python SVIM_COLLECT.py reads my_sample my_reads.fa my_genome.fa
 ```
 
 SVIM-COLLECT will perform three steps: 1) Alignment of the reads with NGMLR, 2) Evidence detection and 3) Evidence clustering. All results will be written into the working directory `my_sample`:
-* my_sample/sv_evidences.obj (SV evidence clusters for further processing in SVIM_CONFIRM and SVIM_COMBINE)
-* my_sample/evidences/*.bed (BED files with coordinates of evidence clusters, can be viewed in any text editor or the IGV genome browser)
+* `my_sample/sv_evidences.obj` SV evidence clusters for further processing in SVIM_CONFIRM and SVIM_COMBINE
+* `my_sample/evidences/*.bed` BED files with coordinates of evidence clusters, can be viewed in any text editor or the IGV genome browser
+
+### C) SVIM_COMBINE
+SVIM-COMBINE combines different SV evidence clusters and classifies them into 6 distinct SV classes.
+
+```
+python SVIM_COMBINE.py my_sample -i my_sample/sv_evidences.obj
+```
+
+SVIM_COMBINE will produce the following results:
+* `my_sample/final_results.vcf` SV calls in VCF format
+* `my_sample/candidates/candidates_*.bed` SV calls in BED format to view in any text editor or IGV
