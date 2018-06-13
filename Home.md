@@ -25,7 +25,7 @@ cd svim
 
 ## Basic usage
 
-SVIM consists of three programs SVIM-COLLECT, SVIM-CONFIRM, and SVIM-COMBINE. SVIM-CONFIRM is optional.
+SVIM consists of three programs SVIM-COLLECT, SVIM-CONFIRM, and SVIM-COMBINE. SVIM-CONFIRM is optional and still under development.
 
 ### A) SVIM-COLLECT
 SVIM-COLLECT analyzes read alignments to collect evidences for SVs. It can process long reads in a FASTA file or already-aligned reads in a BAM file.
