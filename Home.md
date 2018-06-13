@@ -58,3 +58,10 @@ python SVIM_COMBINE.py my_sample -i my_sample/sv_evidences.obj
 SVIM_COMBINE will produce the following results:
 * `my_sample/final_results.vcf` SV calls in VCF format
 * `my_sample/candidates/candidates_*.bed` SV calls in BED format to view in any text editor or IGV
+
+## Development status/Work in progress (as of June 13, 2018)
+
+* Complete work on confirmation of SV evidence clusters (SVIM_CONFIRM)
+* Genotyping of SVs (SVIM_CONFIRM)
+* Expand documentation
+* Joint SV calling and genotyping of trios
