@@ -48,7 +48,7 @@ python SVIM_COLLECT.py alignment my_sample my_alignments.bam
 
 Here, SVIM-COLLECT will perform only two steps: 1) Evidence detection and 2) Evidence clustering.
 
-### C) SVIM_COMBINE
+### B) SVIM_COMBINE
 SVIM-COMBINE combines different SV evidence clusters and classifies them into 6 distinct SV classes.
 
 ```
