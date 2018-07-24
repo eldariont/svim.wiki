@@ -25,39 +25,31 @@ cd svim
 
 ## Basic usage
 
-SVIM consists of the two programs SVIM-COLLECT and SVIM-COMBINE.
+SVIM consists of three major steps:
+- COLLECT detects signatures for SVs in long read alignments
+- CLUSTER merges signatures that come from the same SV
+- COMBINE combines clusters from different genomic regions and classifies them into distinct SV types
 
-### A) SVIM-COLLECT
-SVIM-COLLECT analyzes read alignments to collect evidences for SVs. It can process long reads in a FASTA file or already-aligned reads in a BAM file.
+SVIM can process two types of input. Firstly, it can detect SVs from raw reads by aligning them to a given reference genome first. Alternatively, it can detect SVs from existing read alignments in SAM/BAM format.
 
-#### FASTA input
+### FASTA input
 To start with reads in a FASTA file:
 ```
-python SVIM_COLLECT.py reads my_sample my_reads.fa my_genome.fa
+python SVIM.py reads my_sample my_reads.fa my_genome.fa
+python SVIM.py reads -h #display all parameters
 ```
 
-SVIM-COLLECT will perform three steps: 1) Alignment of the reads with NGMLR, 2) Evidence detection and 3) Evidence clustering. All results will be written into the working directory `my_sample`:
-* `my_sample/sv_evidences.obj` SV evidence clusters for further processing in SVIM_COMBINE
-* `my_sample/evidences/*.bed` BED files with coordinates of evidence clusters, can be viewed in any text editor or the IGV genome browser
-
-#### BAM input
+### BAM input
 To start with already aligned reads in a BAM file:
 ```
-python SVIM_COLLECT.py alignment my_sample my_alignments.bam
+python SVIM.py alignment my_sample my_alignments.bam
+python SVIM.py alignment -h #display all parameters
 ```
+### Output
 
-Here, SVIM-COLLECT will perform only two steps: 1) Evidence detection and 2) Evidence clustering.
-
-### B) SVIM_COMBINE
-SVIM-COMBINE combines different SV evidence clusters and classifies them into 6 distinct SV classes.
-
-```
-python SVIM_COMBINE.py my_sample -i my_sample/sv_evidences.obj
-```
-
-SVIM_COMBINE will produce the following results:
-* `my_sample/final_results.vcf` SV calls in VCF format
+All results will be written into the working directory `my_sample`:
 * `my_sample/candidates/candidates_*.bed` SV calls in BED format to view in any text editor or IGV
+* `my_sample/final_results.vcf` SV calls in VCF format
 
 ## Development status/Work in progress (as of July 23, 2018)
 
