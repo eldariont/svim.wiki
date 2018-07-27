@@ -19,7 +19,7 @@ Alignment tools:
 ```shell
 conda create --name svim python=3.6 pysam numpy scipy matplotlib Biopython networkx ngmlr samtools
 source activate svim
-git clone git@github.com:eldariont/svim.git
+git clone https://github.com/eldariont/svim.git
 cd svim
 ```
 
