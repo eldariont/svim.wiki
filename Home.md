@@ -10,14 +10,15 @@ Python packages:
 * networkx
 * matplotlib
 
-Alignment tools:
-* [NGMLR](https://github.com/philres/ngmlr "NGMLR repository") or any other alignment method producing BAM files
+Alignment tools (for _reads_ mode):
+* [NGMLR](https://github.com/philres/ngmlr "NGMLR repository")
+* [minimap2](https://github.com/lh3/minimap2 "minimap2 repository")
 * samtools
 
 ## Installation (with conda)
 
 ```shell
-conda create --name svim python=3.6 pysam numpy scipy matplotlib Biopython networkx ngmlr samtools
+conda create --name svim python=3.6 pysam numpy scipy matplotlib Biopython networkx ngmlr minimap2 samtools
 source activate svim
 git clone https://github.com/eldariont/svim.git
 cd svim
@@ -35,7 +36,10 @@ SVIM can process two types of input. Firstly, it can detect SVs from raw reads b
 ### FASTA input
 To start with reads in a FASTA file:
 ```
-python SVIM.py reads my_sample my_reads.fa my_genome.fa
+python SVIM.py reads my_sample my_reads.fa my_genome.fa                        # align PacBio reads with ngmlr, then call SVs
+python SVIM.py reads --nanopore my_sample my_reads.fa my_genome.fa             # align Nanopore reads with ngmlr, then call SVs
+python SVIM.py reads --aligner minimap2 my_sample my_reads.fa my_genome.fa     # align PacBio reads with minimap2, then call SVs
+python SVIM.py reads --min_mapq 30 my_sample my_reads.fa my_genome.fa          # Use only high-quality alignments for SV calling (minimum mapping quality of 30)
 python SVIM.py reads -h #display all parameters
 ```
 
@@ -51,7 +55,7 @@ All results will be written into the working directory `my_sample`:
 * `my_sample/candidates/candidates_*.bed` SV calls in BED format to view in any text editor or IGV
 * `my_sample/final_results.vcf` SV calls in VCF format
 
-## Development status/Work in progress (as of July 23, 2018)
+## Development status/Work in progress (as of October 12, 2018)
 
 * Genotyping of SVs
 * Expand documentation
