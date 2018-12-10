@@ -40,14 +40,34 @@ To start with already aligned reads in a BAM file:
 python SVIM.py alignment my_sample my_alignments.bam
 python SVIM.py alignment -h #display all parameters
 ```
-### Output
+## Output
 
-All results will be written into the working directory `my_sample`:
-* `my_sample/candidates/candidates_*.bed` SV calls in BED format to view in any text editor or IGV
-* `my_sample/final_results.vcf` SV calls in VCF format
+SVIM writes all its results into the given working directory (`my_sample` in our examples).
 
-## Development status/Work in progress (as of October 12, 2018)
+### `SVIM_{date}_{time}.log`
+Log file with runtime information (similar to command line output)
+
+### `candidates/candidates_*.bed`
+Final SV calls in BED format to view in any text editor or IGV. For deletions (`candidates_deletions.bed`), inversions (`candidates_inversions.bed`) and novel element insertions (`candidates_novel_insertions.bed`), one BED file is written. For tandem and interspersed duplications, two files are written - one for the genomic origin (`candidate_tan_duplication_source.bed`, `candidate_int_duplication_source.bed`) and one for the genomic destination region (`candidate_tan_duplication_dest.bed`, `candidate_int_duplication_dest.bed`).
+
+Each file has the same 7 columns:
+- Chromosome
+- Start coordinate
+- End coordinate
+- SV type, standard deviation of position across the cluster, standard deviation of span across the cluster
+- Score
+- [Interspersed duplications only] evidence for deleted region of origin found
+- List of signatures in the cluster making up this candidate call (each consisting of chr, start, end, sv_type; signature_type, read)
+
+These BED files contain all detected SVs, even low-quality calls and likely artifacts. Therefore, the calls should be filtered based on their score (fifth column). For whole-genome analysis of a 53x coverage PacBio dataset, we found that a score cutoff around 40 produces a realistically sized callset. For lower coverage datasets, a lower cutoff should be chosen to produce more calls although this also leads to lower precision.
+
+### `final_results.vcf`
+Final SV calls of all types in VCF format
+
+### `signatures/*.bed`
+Signature clusters (output of the CLUSTER component) in BED format to view in any text editor or IGV.
+
+## Development status/Work in progress (as of December 10, 2018)
 
 * Genotyping of SVs
-* Expand documentation
 * Joint SV calling and genotyping of trios
