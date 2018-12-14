@@ -35,7 +35,9 @@ To align the reads to the reference genome, SVIM needs the following tools to be
 SVIM checks whether these tools are accessible before starting the alignment. If you don't have the tools installed, you can still pass a BAM file as input to SVIM (see below).
 
 ### BAM input
-To start with already aligned reads in a BAM file:
+SVIM also accepts read alignments in BAM format. Currently, read alignments need to be sorted by read name (`samtools sort -n`).
+
+To start with a BAM file:
 ```
 python SVIM.py alignment my_sample my_alignments.bam
 python SVIM.py alignment -h #display all parameters
