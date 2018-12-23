@@ -1,4 +1,4 @@
-The Genome in a Bottle (GiaB) Consortium generated a draft SV callset for the HG002 individual that we can use to evaluate the calling performance of SVIM. Below, I almost identically repeat the evaluation of `pbsv` as described here: https://github.com/PacificBiosciences/pbsv.
+The Genome in a Bottle (GiaB) Consortium generated a draft SV truth set for the HG002 individual that we can use to evaluate the calling performance of SVIM. At this point, the truth set contains only deletions and insertions. Although SVIM detects three different types of insertions (novel element insertions, tandem and interspersed duplications), we can merge the three types and compare against the INS in the truth set. Below, I adapt the evaluation of `pbsv` (https://github.com/PacificBiosciences/pbsv) only slightly.
 
 We analyze the [publicly available HG002 PacBio CCS dataset](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/PacBio_CCS_15kb/) which we align to the reference with PacBio's minimap2 frontend [pbmm2](https://github.com/PacificBiosciences/pbmm2).
 
