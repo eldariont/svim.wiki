@@ -98,9 +98,9 @@ samtools sort -n aln/hs37d5.all.bam > aln/hs37d5.all.querysorted.bam
 svim alignment --cluster_max_distance 1.4 svim_wd aln/hs37d5.all.querysorted.bam
 ```
 
-10) SVIM detects three different types of insertions (novel element insertions, tandem and interspersed duplications). We need to transform them to simple INS calls in the VCF before evaluation with truvari. We also remove all calls with score lower than 40:
+10) SVIM detects three different types of insertions (novel element insertions, tandem and interspersed duplications). We need to transform them to simple INS calls in the VCF before evaluation with truvari. We also remove all calls with score lower or equal 40:
 ```sh
-cat svim_wd/final_results.vcf | sed 's/INS:NOVEL/INS/g' | sed 's/DUP:INT/INS/g' | sed 's/DUP:TANDEM/INS/g' | awk '{ if($1 ~ /^#/) { print $0 } else { if(($5==\"<DEL>\" || $5==\"<INS>\") && $6>{wildcards.score}) { print $0 } } }' > svim_wd/final_results.filtered.vcf
+cat svim_wd/final_results.vcf | sed 's/INS:NOVEL/INS/g' | sed 's/DUP:INT/INS/g' | sed 's/DUP:TANDEM/INS/g' | awk '{ if($1 ~ /^#/) { print $0 } else { if(($5==\"<DEL>\" || $5==\"<INS>\") && $6>40) { print $0 } } }' > svim_wd/final_results.filtered.vcf
 bgzip svim_wd/final_results.filtered.vcf
 tabix svim_wd/final_results.filtered.vcf.gz
 ```
