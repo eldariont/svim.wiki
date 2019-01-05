@@ -88,8 +88,10 @@ SVIM outputs a score between 0 and 100 for each variant call (a higher score mea
 ### How do I filter the SV calls after running SVIM?
 
 The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
-Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>40) { print $0 } } } final_results.vcf`.
 
+Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=40) { print $0 } } } final_results.vcf`.
+
+Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. In the whole-genome PacBio datasets we analyzed, however, we found that 40 is a decent threshold. A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
 
 ## Development status/Work in progress (as of December 10, 2018)
 
