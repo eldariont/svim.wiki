@@ -19,11 +19,11 @@ SVIM accepts uncompressed and gzipped FASTA or FASTQ files or a file list as inp
 
 To start with reads in a FASTA file:
 ```
-python SVIM.py reads my_sample my_reads.fa my_genome.fa                        # align PacBio reads with ngmlr, then call SVs
-python SVIM.py reads --nanopore my_sample my_reads.fa my_genome.fa             # align Nanopore reads with ngmlr, then call SVs
-python SVIM.py reads --aligner minimap2 my_sample my_reads.fa my_genome.fa     # align PacBio reads with minimap2, then call SVs
-python SVIM.py reads --min_mapq 30 my_sample my_reads.fa my_genome.fa          # Use only high-quality alignments for SV calling (minimum mapping quality of 30)
-python SVIM.py reads -h #display all parameters
+svim reads my_sample my_reads.fa my_genome.fa                        # align PacBio reads with ngmlr, then call SVs
+svim reads --nanopore my_sample my_reads.fa my_genome.fa             # align Nanopore reads with ngmlr, then call SVs
+svim reads --aligner minimap2 my_sample my_reads.fa my_genome.fa     # align PacBio reads with minimap2, then call SVs
+svim reads --min_mapq 30 my_sample my_reads.fa my_genome.fa          # Use only high-quality alignments for SV calling (minimum mapping quality of 30)
+svim reads -h #display all parameters
 ```
 
 To align the reads to the reference genome, SVIM needs the following tools to be installed and in the path:
@@ -34,13 +34,13 @@ To align the reads to the reference genome, SVIM needs the following tools to be
 
 SVIM checks whether these tools are accessible before starting the alignment. If you don't have the tools installed, you can still pass a BAM file as input to SVIM (see below).
 
-### BAM input
-SVIM also accepts read alignments in BAM format. Currently, read alignments need to be sorted by read name (`samtools sort -n`).
+### SAM/BAM input
+SVIM also accepts read alignments in SAM/BAM format. It is highly recommended to sort read alignments by read name with `samtools sort -n`. SVIM accepts coordinate-sorted BAM files, too, but results will be slightly less accurate because it is not possible to decode the full CIGAR strings of supplementary alignments from a primary alignment.
 
 To start with a BAM file:
 ```
-python SVIM.py alignment my_sample my_alignments.bam
-python SVIM.py alignment -h #display all parameters
+svim alignment my_sample my_alignments.bam
+svim alignment -h #display all parameters
 ```
 ## Output
 
@@ -93,7 +93,8 @@ Generally, filtering the variant calls produced by SVIM is as easy as removing a
 
 Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. In the whole-genome PacBio datasets we analyzed, however, we found that 40 is a decent threshold. A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
 
-## Development status/Work in progress (as of December 10, 2018)
+## Development status/Work in progress (as of February 7, 2019)
 
+* Adding unit tests
 * Genotyping of SVs
 * Joint SV calling and genotyping of trios
