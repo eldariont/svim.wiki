@@ -35,7 +35,7 @@ To align the reads to the reference genome, SVIM needs the following tools to be
 SVIM checks whether these tools are accessible before starting the alignment. If you don't have the tools installed, you can still pass a BAM file as input to SVIM (see below).
 
 ### SAM/BAM input
-SVIM also accepts read alignments in SAM/BAM format. It is highly recommended to sort read alignments by read name with `samtools sort -n`. SVIM accepts coordinate-sorted BAM files, too, but results will be slightly less accurate because it is not possible to decode the full CIGAR strings of supplementary alignments from a primary alignment.
+SVIM also accepts read alignments in SAM/BAM format. It is required to sort read alignments by coordinate or queryname, e.g. with `samtools sort`.
 
 To start with a BAM file:
 ```
@@ -83,17 +83,20 @@ Signature clusters (output of the CLUSTER component) in BED format to view in an
 
 ### What is the meaning of the score for each variant call?
 
-SVIM outputs a score between 0 and 100 for each variant call (a higher score meaning that the call is more trustworthy). You can find the scores in the QUAL column of the VCF output or in the 5th column of the BED files. The score is based on several features, such as the number of supporting reads and the agreement between the supporting reads concerning the span and position of the SV. The computation of the scores is described in detail in our manuscript.
+SVIM outputs a score between 0 and 100 for each variant call (a higher score meaning that the call is more trustworthy). You can find the scores in the QUAL column of the VCF output or in the 5th column of the BED files. The score is mainly based on the number of supporting reads. Additionally, the agreement between the supporting reads concerning the span and position of the SV is taken into account.
+Since the publication of our manuscript, we changed the score formula described there. The current formula puts more emphasis on the number of supporting reads than on the other features.
 
 ### How do I filter the SV calls after running SVIM?
 
 The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
 
-Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=40) { print $0 } } } final_results.vcf`.
+Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=10) { print $0 } } } final_results.vcf`.
 
-Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. In the whole-genome PacBio datasets we analyzed, however, we found that 40 is a decent threshold. A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
+Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. For high-coverage datasets (>40x), we would recommend a threshold of 10-15. For low-coverage datasets, the threshold should be lower. 
 
-## Development status/Work in progress (as of February 7, 2019)
+A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
+
+## Development status/Work in progress (as of March 6, 2019)
 
 * Adding unit tests
 * Genotyping of SVs
