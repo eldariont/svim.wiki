@@ -90,7 +90,7 @@ Since the publication of our manuscript, we changed the score formula described 
 
 The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
 
-Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=10) { print $0 } } } final_results.vcf`.
+Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=10) { print $0 } } } final_results.vcf'`.
 
 Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. For high-coverage datasets (>40x), we would recommend a threshold of 10-15. For low-coverage datasets, the threshold should be lower. 
 
