@@ -4,10 +4,11 @@ _I'll try to keep this as up to date as possible. Please open an issue if you ar
 
 ## Basic usage
 
-SVIM consists of three major steps:
+SVIM consists of four major steps:
 - COLLECT detects signatures for SVs in long read alignments
 - CLUSTER merges signatures that come from the same SV
 - COMBINE combines clusters from different genomic regions and classifies them into distinct SV types
+- GENOTYPE uses alignments spanning SVs to determine their genotype
 
 SVIM can process two types of input. Firstly, it can **detect SVs from raw reads** by aligning them to a given reference genome first. Alternatively, it can **detect SVs from existing read alignments** in SAM/BAM format.
 
@@ -62,7 +63,7 @@ There are four types of output files that SVIM produces:
 Log file with runtime information (the same as the command line output)
 
 #### `final_results.vcf`
-Final SV calls of all types in VCF format. The calls are encoded as symbolic alleles (e.g. `<DEL>`) instead of actual nucleotides in the REF and ALT columns. The type of the variant is encoded in the ALT column and in the INFO field `SVTYPE`. SVIM outputs five different SVTYPEs: `DEL`, `INV`, `DUP:TANDEM`, `DUP:INT`, and `INS:NOVEL`. The QUAL column contains the score of each call on a range between 0 and 100 (higher meaning better). Note that the scores are not phred-scaled (in contrast to what is defined in the VCF specification).
+Final SV calls of all types in VCF format. The calls are encoded as symbolic alleles (e.g. `<DEL>`) instead of actual nucleotides in the REF and ALT columns. The type of the variant is encoded in the ALT column and in the INFO field `SVTYPE`. SVIM outputs five different SVTYPEs: `DEL`, `INV`, `DUP:TANDEM`, `DUP:INT`, and `INS:NOVEL`. The QUAL column contains the [score](https://github.com/eldariont/svim/wiki#what-is-the-meaning-of-the-score-for-each-variant-call) of each call on a range between 0 and 100 (higher meaning better). Note that the scores are not phred-scaled (in contrast to what is defined in the VCF specification).
 
 #### `candidates/candidates_*.bed`
 Final SV calls in BED format to view in any text editor or IGV. For deletions (`candidates_deletions.bed`), inversions (`candidates_inversions.bed`) and novel element insertions (`candidates_novel_insertions.bed`), one BED file is written. For tandem and interspersed duplications, two files are written - one for the genomic origin (`candidate_tan_duplication_source.bed`, `candidate_int_duplication_source.bed`) and one for the genomic destination region (`candidate_tan_duplication_dest.bed`, `candidate_int_duplication_dest.bed`).
@@ -76,7 +77,7 @@ Each file has the same 7 columns:
 - [Interspersed duplications only] evidence for deleted region of origin found
 - List of signatures in the cluster making up this candidate call (each consisting of chr, start, end, sv_type; signature_type, read)
 
-These BED files contain all detected SVs, even low-quality calls and likely artifacts. Therefore, the calls should be filtered based on their score (fifth column). For whole-genome analysis of a 53x coverage PacBio dataset, we found that a score cutoff around 40 produces a realistically sized callset. For lower coverage datasets, a lower cutoff should be chosen to produce more calls although this also leads to lower precision.
+These BED files contain all detected SVs, even low-quality calls and likely artifacts. See [below](https://github.com/eldariont/svim/wiki#what-is-the-meaning-of-the-score-for-each-variant-call) for information on how to filter the calls based on their score (fifth column).
 
 #### `signatures/*.bed`
 Signature clusters (output of the CLUSTER component) in BED format to view in any text editor or IGV.
@@ -84,7 +85,7 @@ Signature clusters (output of the CLUSTER component) in BED format to view in an
 ### What is the meaning of the score for each variant call?
 
 SVIM outputs a score between 0 and 100 for each variant call (a higher score meaning that the call is more trustworthy). You can find the scores in the QUAL column of the VCF output or in the 5th column of the BED files. The score is mainly based on the number of supporting reads. Additionally, the agreement between the supporting reads concerning the span and position of the SV is taken into account.
-Since the publication of our manuscript, we changed the score formula described there. The current formula puts more emphasis on the number of supporting reads than on the other features.
+Since the publication of our manuscript, we changed the score formula to the formula described here. The current formula puts more emphasis on the number of supporting reads than on the other features.
 
 ### How do I filter the SV calls after running SVIM?
 
@@ -96,8 +97,8 @@ Because the score depends on the number of supporting reads, its distribution va
 
 A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
 
-## Development status/Work in progress (as of March 6, 2019)
+## Development status/Work in progress (as of April 29, 2019)
 
-* Adding unit tests
-* Genotyping of SVs
-* Joint SV calling and genotyping of trios
+* Supporting multi-threading
+* Adding more unit tests
+* Supporting joint SV calling and genotyping of trios
