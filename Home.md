@@ -10,10 +10,19 @@ SVIM consists of four major steps:
 - COMBINE combines clusters from different genomic regions and classifies them into distinct SV types
 - GENOTYPE uses alignments spanning SVs to determine their genotype
 
-SVIM can process two types of input. Firstly, it can **detect SVs from raw reads** by aligning them to a given reference genome first. Alternatively, it can **detect SVs from existing read alignments** in SAM/BAM format.
+SVIM can process two types of input. Firstly, it can **detect SVs from existing read alignments** in SAM/BAM format. Alternatively, it can **detect SVs from raw reads** by aligning them to a given reference genome first.
+
+### SAM/BAM input
+SVIM accepts read alignments in indexed BAM format. The read alignments need to be sorted by coordinate, e.g. with `samtools sort`. For genotyping, a BAM index (*.bam.bai) is required which can be generated using `samtools index`.
+
+To start with a BAM file:
+```
+svim alignment my_sample my_alignments.bam my_genome.fa
+svim alignment -h #display all parameters
+```
 
 ### Read input
-SVIM accepts uncompressed and gzipped FASTA or FASTQ files or a file list as input. The input file has to have one of the following supported file endings:
+SVIM also accepts uncompressed and gzipped FASTA or FASTQ files or a file list as input. The input file has to have one of the following supported file endings:
 - FASTA: .fa, .fasta, .FA, .fa.gz, .fa.gzip, .fasta.gz, .fasta.gzip 
 - FASTQ: .fq, .fastq, .FQ, .fq.gz, .fq.gzip, .fastq.gz, .fastq.gzip
 - file list: .fa.fn, fq.fn
@@ -27,22 +36,14 @@ svim reads --min_mapq 30 my_sample my_reads.fa my_genome.fa          # Use only 
 svim reads -h #display all parameters
 ```
 
-To align the reads to the reference genome, SVIM needs the following tools to be installed and in the path:
+To align the reads to the reference genome, SVIM needs the following tools to be installed and in the PATH:
 - gunzip (for gzipped files)
 - ngmlr
 - minimap2
-- samtools (for sorting the BAM output)
+- samtools (for sorting and indexing the BAM output)
 
 SVIM checks whether these tools are accessible before starting the alignment. If you don't have the tools installed, you can still pass a BAM file as input to SVIM (see below).
 
-### SAM/BAM input
-SVIM also accepts read alignments in SAM/BAM format. It is required to sort read alignments by coordinate or queryname, e.g. with `samtools sort`.
-
-To start with a BAM file:
-```
-svim alignment my_sample my_alignments.bam
-svim alignment -h #display all parameters
-```
 ## Output
 
 SVIM writes all its results into the given working directory (`my_sample` in our examples). Unlike many other SV callers, SVIM does not filter its output but writes out all SV calls and their respective scores. It is therefore **highly recommended to filter the variant calls** that SVIM produces based on these scores.
