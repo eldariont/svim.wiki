@@ -65,8 +65,8 @@ The score formula puts the main emphasis on the number `n` of signatures in the 
 
 The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
 
-Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. with `awk '{ if($1 ~ /^#/) { print $0 } else { if($6>=10) { print $0 } } } final_results.vcf'`.
+Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. only including calls with score >= 10: `bcftools view -i 'QUAL >= 10' variants.vcf'`.
 
 Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. For high-coverage datasets (>40x), we would recommend a threshold of 10-15. For low-coverage datasets, the threshold should be lower. 
 
-A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 12,680 and 18,919, respectively  (Chaisson et al., 2018, https://www.biorxiv.org/content/early/2018/06/13/193144).
+A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 9,488 and 15,337, respectively (Chaisson et al., 2019, https://www.nature.com/articles/s41467-018-08148-z).
