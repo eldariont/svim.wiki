@@ -1,6 +1,6 @@
 # Welcome to the SVIM documentation!
 
-## 1. The SVIM workflow
+## 1. The workflow
 
 SVIM implements a pipeline of four consecutive components:
 1. COLLECT collects SV signatures from each individual read in the input BAM file
@@ -12,7 +12,7 @@ SVIM implements a pipeline of four consecutive components:
 
 ***
 
-## 2. Input data
+## 2. The input data
 
 SVIM can process two types of input. Firstly, it can **detect SVs from existing read alignments** in SAM/BAM format. Alternatively, it can **detect SVs from raw reads** by aligning them to a given reference genome first.
 
@@ -52,7 +52,11 @@ SVIM checks whether these tools are accessible before starting the alignment. If
 
 ***
 
-## 3. SVIM results
+## 3. The parameters
+
+A complete list of all command line parameters including a description can be obtained by running `svim alignment --help` (SAM/BAM input) or `svim reads --help` (Read input). An (hopefully) up-to-date list can also be found [here](https://github.com/eldariont/svim/wiki/Command-line-parameters).
+
+## 4. The results
 
 SVIM outputs all its results into the given working directory (`my_sample` in our examples). The two main output files are:
 
@@ -83,7 +87,7 @@ Log file with runtime information. Contains information on the SVIM version and 
 > Signature clusters (output of the CLUSTER component) in BED format to view in any text editor or IGV.
 
 
-## 4. Analyzing and filtering the SVIM results
+## 5. Analyzing and filtering the SVIM results
 
 Unlike many other SV callers, **SVIM does not filter its output but writes out all SV calls and their respective scores**. This means that even low-scoring calls supported by only a single read are contained in the output. Actually, often the majority of calls output by SVIM are calls supported by one or two reads. These calls with very low score are almost always caused by sequencing or alignment errors. It is therefore **highly recommended to filter the variant calls** that SVIM produces based on these scores.
 
