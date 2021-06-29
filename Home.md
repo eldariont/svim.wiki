@@ -59,6 +59,8 @@ SVIM outputs all its results into the given working directory (`my_sample` in ou
 ### The final SV calls (`variants.vcf`)
 Final SV calls in [VCF](http://samtools.github.io/hts-specs/VCFv4.2.pdf) format where each line represents one variant. The variant coordinates are contained in the CHROM, POS and INFO:END fields. The sequence changes are contained in the REF and ALT fields. The variant type is contained in the INFO:SVTYPE field and the six possible types are `DEL`, `INS`, `INV`, `DUP:TANDEM`, `DUP:INT` and `BND` (translocations). The number of supporting reads is contained in the INFO:SUPPORT field.
 
+**Important: SVIM produces an unfiltered output of all calls! See [Section 4](https://github.com/eldariont/svim/wiki#4-analyzing-and-filtering-the-svim-results) for details.**
+
 The QUAL fields contains the [score](https://github.com/eldariont/svim/wiki#what-is-the-meaning-of-the-score-for-each-variant-call) of each call on a range between 0 and 100 (higher meaning better). Note that the scores are not phred-scaled (in contrast to what is defined in the VCF specification).
 
 ### The log file (`SVIM_{date}_{time}.log`)
@@ -83,19 +85,13 @@ Log file with runtime information. Contains information on the SVIM version and 
 
 ## 4. Analyzing and filtering the SVIM results
 
-**Important: SVIM produces an unfiltered output of all calls!**
+Unlike many other SV callers, **SVIM does not filter its output but writes out all SV calls and their respective scores**. This means that even low-scoring calls supported by only a single read are contained in the output. Actually, often the majority of calls output by SVIM are calls supported by one or two reads. These calls with very low score are almost always caused by sequencing or alignment errors. It is therefore **highly recommended to filter the variant calls** that SVIM produces based on these scores.
 
-Unlike many other SV callers, SVIM does not filter its output but writes out all SV calls and their respective scores. This means that even low-scoring calls supported by only a single read are contained in the output. It is therefore **highly recommended to filter the variant calls** that SVIM produces based on these scores.
+_**Why does SVIM output all calls and even low-quality ones?**_ We are convinced that it is more user-friendly to output all variant calls and leave the filtering to the user as a post-processing step. If the filtering would be done during runtime (e.g. controlled by a score cutoff parameter to SVIM), a modified filtering cutoff would require SVIM to be run again which takes considerably more time and effort than filtering the output file with all calls.
 
-### Why does SVIM output all calls and even low-quality ones?
+_**How is the score defined that each variant call receives?**_ SVIM outputs a score between 0 and 100 for each variant call (a higher score meaning that the call is more trustworthy). You can find the scores in the QUAL column of the VCF output. Since the publication of our manuscript, we changed the score formula so that it is now mainly based on the number of supporting reads. Additionally, the agreement between the supporting reads concerning the span and position of the SV is taken into account.
 
-We are convinced that it is more user-friendly to output all variant calls and leave the filtering to the user as a post-processing step. If the filtering would be done during runtime (e.g. controlled by a score cutoff parameter to SVIM), a modified filtering cutoff would require SVIM to be run again which takes considerably more time and effort than filtering the output file with all calls.
-
-### How is the score defined that each variant call receives?
-
-SVIM outputs a score between 0 and 100 for each variant call (a higher score meaning that the call is more trustworthy). You can find the scores in the QUAL column of the VCF output or in the 5th column of the BED files. Since the publication of our manuscript, we changed the score formula so that it is now mainly based on the number of supporting reads. Additionally, the agreement between the supporting reads concerning the span and position of the SV is taken into account.
-
-The new score is computed based on three features:
+The score is computed based on three features:
 
 1. The number `n` of signatures in the cluster (i.e. the number of supporting reads).
 2. A score `s_p` based on the standard deviation `s_pos` of the genomic positions of the signatures in the cluster normalized by their average span.
@@ -112,9 +108,7 @@ The three features are combined into a total score `S` with the following formul
 
 The score formula puts the main emphasis on the number `n` of signatures in the cluster but takes at most 80 signatures into account. Clusters with very consistent genomic positions and spans and consequently high standard deviation scores can earn a score bonus of up to 25% (`(1/8) + (1/8) = (1/4)`) relative to the number `n` of signatures in the cluster. The maximum score that can be reached for clusters with `n >= 80` and `s_p = s_s = 1` is 100. Thus, we obtain a score to discern trustworthy signature clusters from artifacts, such as sequencing or alignment artifacts. Trustworthy events are characterized by many supporting signatures that exhibit a high concordance of their genomic positions and spans.
 
-### How do I filter the SV calls after running SVIM?
-
-The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
+_**How do I filter the SV calls after running SVIM?**_ The filtering of variant calls is always a trade-off between precision and recall. Filtering more strictly usually increases precision and removes false positives but also decreases recall/sensitivity. Applying more lenient filtering has the opposite effect.
 
 Generally, filtering the variant calls produced by SVIM is as easy as removing all calls with a score below a certain threshold, e.g. only including calls with score >= 10: `bcftools view -i 'QUAL >= 10' variants.vcf'`.
 
