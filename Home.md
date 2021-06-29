@@ -8,6 +8,8 @@ SVIM implements a pipeline of four consecutive components:
 3. COMBINE combines clusters from different genomic regions and classifies them into six SV classes
 4. GENOTYPE uses read alignments in the genomic neighborhood to determine the genotype of SV candidates
 
+<img src="https://github.com/eldariont/svim/blob/a9b0985ef847f81a837ee851e75d1e84c744349f/docs/SVIM_Workflow.png" alt="SVIM workflow" width="1000"/>
+
 ***
 
 ## 2. Input data
