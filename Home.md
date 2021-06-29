@@ -87,7 +87,7 @@ Log file with runtime information. Contains information on the SVIM version and 
 > Signature clusters (output of the CLUSTER component) in BED format to view in any text editor or IGV.
 
 
-## 5. Analyzing and filtering the SVIM results
+## 5. Analysis and filtering
 
 Unlike many other SV callers, **SVIM does not filter its output but writes out all SV calls and their respective scores**. This means that even low-scoring calls supported by only a single read are contained in the output. Actually, often the majority of calls output by SVIM are calls supported by one or two reads. These calls with very low score are almost always caused by sequencing or alignment errors. It is therefore **highly recommended to filter the variant calls** that SVIM produces based on these scores.
 
@@ -119,7 +119,3 @@ Generally, filtering the variant calls produced by SVIM is as easy as removing a
 Because the score depends on the number of supporting reads, its distribution varies with the sequencing coverage in the input. Therefore, we cannot make a general statement about suitable score cutoffs. For high-coverage datasets (>40x), we would recommend a threshold of 10-15. For low-coverage datasets, the threshold should be lower. 
 
 A good approach could also be to select a cutoff that returns the expected or desired number of calls. A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the average number of deletions and insertions per individual to be 9,488 and 15,337, respectively (Chaisson et al., 2019, https://www.nature.com/articles/s41467-018-08148-z).
-
-## Contents
-
-* [Evalatuation on HG002](https://github.com/eldariont/svim/wiki/3.-Evaluation-on-HG002-with-GiaB-draft-truth-set)
