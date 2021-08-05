@@ -108,7 +108,7 @@ The score is computed based on three features:
 
 The three features are combined into a total score `S` with the following formula:
 
-`S = max(80, n) * (1 + (s_p / 8) + (s_s / 8))`
+`S = min(80, n) * (1 + (s_p / 8) + (s_s / 8))`
 
 The score formula puts the main emphasis on the number `n` of signatures in the cluster but takes at most 80 signatures into account. Clusters with very consistent genomic positions and spans and consequently high standard deviation scores can earn a score bonus of up to 25% (`(1/8) + (1/8) = (1/4)`) relative to the number `n` of signatures in the cluster. The maximum score that can be reached for clusters with `n >= 80` and `s_p = s_s = 1` is 100. Thus, we obtain a score to discern trustworthy signature clusters from artifacts, such as sequencing or alignment artifacts. Trustworthy events are characterized by many supporting signatures that exhibit a high concordance of their genomic positions and spans.
 
